@@ -43,25 +43,49 @@ Download the fonts and install the `.otf` files as usual on your system. On Linu
 
 ## Usage
 
-Each optical size is a separate family.
+Each optical size is a separate family. These two libraries choose the right one for each text size, in text and math.
 
-Typst:
+### Typst
+
+Copy [`typst/hanse-modern.typ`](typst/hanse-modern.typ) next to your document:
 
 ```typst
-#set text(font: "Hanse Modern Roman 10")
-#show math.equation: set text(font: "Hanse Modern Math")
-#show raw: set text(font: "Hanse Modern Mono 10")
+#import "hanse-modern.typ" as hm
+#show: hm.hanse-modern
 ```
 
-LuaLaTeX or XeLaTeX:
+To set text in the Sans, use `#set text(font: hm.sans)`. The options are described at the top of the file.
+
+### LaTeX
+
+The package works with LuaLaTeX and XeLaTeX. Install it in your personal TeX folder, which this command shows (often `~/texmf`):
+
+```sh
+kpsewhich -var-value=TEXMFHOME
+```
+
+Inside that folder, copy:
+
+- the `.otf` files to `fonts/opentype/hanse-modern/`
+- [`latex/hanse-modern.sty`](latex/hanse-modern.sty) to `tex/latex/hanse-modern/`
+
+Then, in your document:
 
 ```latex
-\usepackage{unicode-math}
-\setmainfont{HanseModernRoman10}[
-  Extension = .otf, UprightFont = *-Regular, BoldFont = *-Bold,
-  ItalicFont = *-Italic, BoldItalicFont = *-BoldItalic]
-\setmathfont{HanseModernMath-Regular.otf}
+\usepackage{hanse-modern}
 ```
+
+If you prefer not to install anything, copy `hanse-modern.sty` next to your document and give the folder of the fonts, with the final slash:
+
+```latex
+\usepackage[path=/path/to/fonts/]{hanse-modern}
+```
+
+The options `nomath`, `variablett` and `lighttt` work as in the `mlmodern` package. `\boldmath` has no effect yet, but `\symbf` and `\symbfit` give bold letters.
+
+### Other programs
+
+Choose the family closest to your text size, such as Hanse Modern Roman 10 for body text and Hanse Modern Roman 17 for titles.
 
 ## License and credits
 

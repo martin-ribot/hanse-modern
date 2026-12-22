@@ -1,0 +1,210 @@
+% hanse-modern.sty: Hanse Modern for LuaLaTeX and XeLaTeX, with automatic optical sizes
+%
+% Copyright 2026 by Martín Rincón Botero.
+% This work may be distributed and/or modified under the conditions of the LaTeX Project
+% Public License, version 1.3c or later.
+%
+% Usage:
+%   \usepackage{hanse-modern}
+%
+% Options:
+%   nomath       leaves the math fonts alone
+%   variablett   proportional typewriter font (Mono Prop) for \ttfamily
+%   lighttt      light typewriter font (Mono Lt) for \ttfamily
+%   path=DIR/    folder with the .otf files, with the final slash
+%
+% The first three are also options of the mlmodern package. The sizes where one design
+% gives way to the next are those of the .fd files of mlmodern.
+
+\NeedsTeXFormat{LaTeX2e}[2022-06-01]
+\ProvidesPackage{hanse-modern}[2026/12/22 v0.1.0 Hanse Modern fonts with optical sizes]
+
+\RequirePackage{iftex}
+\ifTUTeX\else
+  \PackageError{hanse-modern}{This package needs LuaLaTeX or XeLaTeX}{}%
+  \expandafter\endinput
+\fi
+
+\newif\ifhansemodern@math \hansemodern@mathtrue
+\newif\ifhansemodern@variablett
+\newif\ifhansemodern@lighttt
+\def\hansemodern@common{Extension=.otf}
+\DeclareKeys[hansemodern]{
+  nomath.code     = \hansemodern@mathfalse,
+  variablett.code = \hansemodern@variabletttrue,
+  lighttt.code    = \hansemodern@lighttttrue,
+  path.code       = \def\hansemodern@common{Extension=.otf, Path=#1}
+}
+\ProcessKeyOptions[hansemodern]
+
+\RequirePackage{fontspec}
+
+% \hansemodern@set\setmainfont{font}{options} adds the extension and the path.
+\newcommand\hansemodern@set[3]{%
+  \edef\hansemodern@next{%
+    \noexpand#1{#2}[\hansemodern@common,\unexpanded{#3}]}%
+  \hansemodern@next}
+
+% ---------- Roman
+
+% The small capitals come from the font itself where it has them (10, 12 and 17), and
+% from Caps 10 or the 10 pt font of the same style elsewhere.
+
+\hansemodern@set\setmainfont{HanseModernRoman10-Regular}{
+  UprightFeatures = {
+    SizeFeatures = {
+      {Size=-5.5, Font=HanseModernRoman5-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Regular},
+      {Size=5.5-6.5, Font=HanseModernRoman6-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Regular},
+      {Size=6.5-7.5, Font=HanseModernRoman7-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Regular},
+      {Size=7.5-8.5, Font=HanseModernRoman8-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Regular},
+      {Size=8.5-9.5, Font=HanseModernRoman9-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Regular},
+      {Size=9.5-11, Font=HanseModernRoman10-Regular,
+       SmallCapsFont=HanseModernRoman10-Regular, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=11-15, Font=HanseModernRoman12-Regular,
+       SmallCapsFont=HanseModernRoman12-Regular, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=15-, Font=HanseModernRoman17-Regular,
+       SmallCapsFont=HanseModernRoman17-Regular, SmallCapsFeatures={Letters=SmallCaps}}}},
+  BoldFont = HanseModernRoman10-Bold,
+  BoldFeatures = {
+    SizeFeatures = {
+      {Size=-5.5, Font=HanseModernRoman5-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=5.5-6.5, Font=HanseModernRoman6-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=6.5-7.5, Font=HanseModernRoman7-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=7.5-8.5, Font=HanseModernRoman8-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=8.5-9.5, Font=HanseModernRoman9-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=9.5-11, Font=HanseModernRoman10-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=11-, Font=HanseModernRoman12-Bold,
+       SmallCapsFont=HanseModernRoman10-Bold, SmallCapsFeatures={Letters=SmallCaps}}}},
+  ItalicFont = HanseModernRoman10-Italic,
+  ItalicFeatures = {
+    SizeFeatures = {
+      {Size=-7.5, Font=HanseModernRoman7-Italic,
+       SmallCapsFont=HanseModernRoman10-Italic, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=7.5-8.5, Font=HanseModernRoman8-Italic,
+       SmallCapsFont=HanseModernRoman10-Italic, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=8.5-9.5, Font=HanseModernRoman9-Italic,
+       SmallCapsFont=HanseModernRoman10-Italic, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=9.5-11, Font=HanseModernRoman10-Italic,
+       SmallCapsFont=HanseModernRoman10-Italic, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=11-, Font=HanseModernRoman12-Italic,
+       SmallCapsFont=HanseModernRoman10-Italic, SmallCapsFeatures={Letters=SmallCaps}}}},
+  BoldItalicFont = HanseModernRoman10-BoldItalic,
+  SlantedFont = HanseModernRomanSlant10-Regular,
+  SlantedFeatures = {
+    SizeFeatures = {
+      {Size=-8.5, Font=HanseModernRomanSlant8-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Oblique},
+      {Size=8.5-9.5, Font=HanseModernRomanSlant9-Regular,
+       SmallCapsFont=HanseModernRomanCaps10-Oblique},
+      {Size=9.5-11, Font=HanseModernRomanSlant10-Regular,
+       SmallCapsFont=HanseModernRomanSlant10-Regular, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=11-15, Font=HanseModernRomanSlant12-Regular,
+       SmallCapsFont=HanseModernRomanSlant12-Regular, SmallCapsFeatures={Letters=SmallCaps}},
+      {Size=15-, Font=HanseModernRomanSlant17-Regular,
+       SmallCapsFont=HanseModernRomanSlant17-Regular, SmallCapsFeatures={Letters=SmallCaps}}}},
+  BoldSlantedFont = HanseModernRomanSlant10-Bold}
+
+% ---------- Sans
+
+\hansemodern@set\setsansfont{HanseModernSans10-Regular}{
+  UprightFeatures = {SizeFeatures = {
+    {Size=-8.5,    Font=HanseModernSans8-Regular},
+    {Size=8.5-9.5, Font=HanseModernSans9-Regular},
+    {Size=9.5-11,  Font=HanseModernSans10-Regular},
+    {Size=11-15.5, Font=HanseModernSans12-Regular},
+    {Size=15.5-,   Font=HanseModernSans17-Regular}}},
+  BoldFont = HanseModernSans10-Bold,
+  ItalicFont = HanseModernSans10-Oblique,
+  ItalicFeatures = {SizeFeatures = {
+    {Size=-8.5,    Font=HanseModernSans8-Oblique},
+    {Size=8.5-9.5, Font=HanseModernSans9-Oblique},
+    {Size=9.5-11,  Font=HanseModernSans10-Oblique},
+    {Size=11-15.5, Font=HanseModernSans12-Oblique},
+    {Size=15.5-,   Font=HanseModernSans17-Oblique}}},
+  BoldItalicFont = HanseModernSans10-BoldOblique,
+  SlantedFont = HanseModernSans10-Oblique,
+  SlantedFeatures = {SizeFeatures = {
+    {Size=-8.5,    Font=HanseModernSans8-Oblique},
+    {Size=8.5-9.5, Font=HanseModernSans9-Oblique},
+    {Size=9.5-11,  Font=HanseModernSans10-Oblique},
+    {Size=11-15.5, Font=HanseModernSans12-Oblique},
+    {Size=15.5-,   Font=HanseModernSans17-Oblique}}},
+  BoldSlantedFont = HanseModernSans10-BoldOblique}
+
+% ---------- Mono
+
+\ifhansemodern@variablett
+  \hansemodern@set\setmonofont{HanseModernMonoProp10-Regular}{
+    BoldFont = HanseModernMonoPropLt10-Bold,
+    ItalicFont = HanseModernMonoProp10-Oblique,
+    BoldItalicFont = HanseModernMonoPropLt10-BoldOblique,
+    SlantedFont = HanseModernMonoProp10-Oblique,
+    BoldSlantedFont = HanseModernMonoPropLt10-BoldOblique}
+\else\ifhansemodern@lighttt
+  \hansemodern@set\setmonofont{HanseModernMonoLt10-Regular}{
+    BoldFont = HanseModernMonoLt10-Bold,
+    ItalicFont = HanseModernMonoLt10-Oblique,
+    BoldItalicFont = HanseModernMonoLt10-BoldOblique,
+    SlantedFont = HanseModernMonoLt10-Oblique,
+    BoldSlantedFont = HanseModernMonoLt10-BoldOblique}
+\else
+  \hansemodern@set\setmonofont{HanseModernMono10-Regular}{
+    UprightFeatures = {
+      SizeFeatures = {
+        {Size=-8.5,    Font=HanseModernMono8-Regular},
+        {Size=8.5-9.5, Font=HanseModernMono9-Regular},
+        {Size=9.5-11,  Font=HanseModernMono10-Regular},
+        {Size=11-,     Font=HanseModernMono12-Regular}},
+      SmallCapsFont = HanseModernMonoCaps10-Regular},
+    BoldFont = HanseModernMonoLt10-Bold,
+    ItalicFont = HanseModernMono10-Italic,
+    BoldItalicFont = HanseModernMonoLt10-BoldOblique,
+    SlantedFont = HanseModernMonoSlant10-Regular,
+    BoldSlantedFont = HanseModernMonoLt10-BoldOblique}
+\fi\fi
+
+% ---------- Math
+
+\ifhansemodern@math\else\expandafter\endinput\fi
+
+\RequirePackage{unicode-math}
+
+% As in mlmodern, each symbol uses the design of its own size, both in the formula and in
+% its superscripts and subscripts.
+\hansemodern@set\setmathfont{HanseModernMath10-Regular}{
+  SizeFeatures = {
+    {Size=-5.5,    Font=HanseModernMath5-Regular},
+    {Size=5.5-6.5, Font=HanseModernMath6-Regular},
+    {Size=6.5-7.5, Font=HanseModernMath7-Regular},
+    {Size=7.5-8.5, Font=HanseModernMath8-Regular},
+    {Size=8.5-9.5, Font=HanseModernMath9-Regular},
+    {Size=9.5-11,  Font=HanseModernMath10-Regular},
+    {Size=11-15,   Font=HanseModernMath12-Regular},
+    {Size=15-,     Font=HanseModernMath17-Regular}}}
+
+% Primes are always superscripts, so they use the forms drawn for that position. The
+% ranges end in codes that are not math symbols because unicode-math drops a range once it
+% has processed its last symbol, before it defines the primes.
+\hansemodern@set\setmathfont{HanseModernMath10-Regular}{
+  range = {"2032-"2039,"2057-"2058},
+  SizeFeatures = {
+    {Size=-5.5, Style=MathScriptScript},
+    {Size=5.5-, Style=MathScript}}}
+
+% unicode-math changes the script sizes of the main text size. These are LaTeX's own.
+\DeclareMathSizes{\@xpt}{\@xpt}{7}{5}
+\DeclareMathSizes{\@xipt}{\@xipt}{8}{6}
+\DeclareMathSizes{\@xiipt}{\@xiipt}{8}{6}
+
+\endinput

@@ -60,4 +60,5 @@ Hanse Modern 1.000 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - The 2,981 glyphs that still had the thin strokes of Latin Modern Math brought to the weight of MLModern, using MLModern 2.0a.
 - Upright letters given the changes made in the Roman: b, t, u, U, S, Z, E, F, T, descenders, ø, ¿, ¡ and cedillas.
 - Letters and signs that came from the 10 pt design redrawn from the Roman of each size.
+- The bold math fonts of MLModern (letters and basic symbols) are not included yet.
 - Math circumflex lowered by 72; flattened accents (`flac`) used from a height of 600.

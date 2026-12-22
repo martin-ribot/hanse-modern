@@ -1,0 +1,7 @@
+[package]
+name = "hanse-modern"
+version = "0.1.0"
+entrypoint = "hanse-modern.typ"
+authors = ["Martín Rincón Botero"]
+license = "LPPL-1.3c"
+description = "Automatic optical sizes for the Hanse Modern fonts."
