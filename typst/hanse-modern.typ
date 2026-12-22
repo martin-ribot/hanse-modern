@@ -18,19 +18,13 @@
 //
 // Text in other fonts is left alone, so fonts can be mixed freely.
 //
-// Arguments of hanse-modern():
-//   font:         text family; none leaves it unchanged. Default: roman.
-//   raw-font:     code family; none keeps Typst's own (DejaVu Sans Mono).
-//   raw-size:     size of code relative to the surrounding text (1 = the same).
-//                 Only used with raw-font; Typst itself sets code at 0.8.
-//   math-font:    auto uses Hanse Modern Math in the optical size of the text around the
-//                 equation; a font name uses that font; none keeps Typst's own.
-//                 For bold: #show math.equation: set text(weight: "bold")
-//   strong-delta: how much strong (*...*) adds to the weight; same value as in Typst.
-//   synthetic-scripts: true sets superscripts and subscripts by scaling the text down
-//                 (with its own optical size) instead of using the glyphs of the font,
-//                 which cause problems with Hanse Modern.
-//   families:     table of families and sizes; see `families`.
+// hanse-modern() has a single argument, font: the text family (roman by default; none
+// leaves it unchanged). Everything else is changed with Typst's normal rules, placed after
+// the one above:
+//   #show raw: set text(font: "DejaVu Sans Mono", size: 0.8em)     // code
+//   #show math.equation: set text(font: "New Computer Modern Math") // equations
+//   #show math.equation: set text(weight: "bold")                  // bold equations
+//   #set strong(delta: 200)                                        // weight added by *...*
 //
 // Separate functions, for when the name of a specific font is needed (use them inside
 // `context`):
@@ -162,28 +156,20 @@
 
 // ───────────────────────── Show rule
 
-#let hanse-modern(
-  font: roman,
-  raw-font: mono,
-  raw-size: 1,
-  math-font: auto,
-  strong-delta: 300,
-  synthetic-scripts: true,
-  families: families,
-  body,
-) = {
+#let hanse-modern(font: roman, body) = {
   let index = _family-index(families)
 
-  set text(font: normalize(font, families: families)) if font != none
+  set text(font: normalize(font)) if font != none
 
   // strong and emph change the weight and the style in a relative way, which `context`
   // cannot read. They are replaced with explicit values, which the text rule does read.
-  // strong keeps its element; emph returns only its content, because its toggling of
-  // italics cannot be turned off.
-  set strong(delta: 0)
-  show strong: it => context {
-    set text(weight: calc.min(_weight-number(text.weight) + strong-delta, 900))
-    it
+  // strong is rebuilt with delta 0, which also stops the recursion; emph returns only its
+  // content, because its toggling of italics cannot be turned off.
+  show strong: it => if it.delta == 0 { it } else {
+    context {
+      set text(weight: calc.min(_weight-number(text.weight) + it.delta, 900))
+      strong(delta: 0, it.body)
+    }
   }
   show emph: it => context {
     set text(style: if text.style == "normal" { "italic" } else { "normal" })
@@ -196,21 +182,21 @@
     let fonts = if type(text.font) == array { text.font } else { (text.font,) }
     let family = _family-of(fonts.first(), index)
     if family == none or family == "math" { return it }
-    let name = font-for(family, text.size, weight: text.weight, style: text.style, families: families)
+    let name = font-for(family, text.size, weight: text.weight, style: text.style)
     if lower(name) == lower(fonts.first()) { it } else {
       set text(font: (name, ..fonts.slice(1)))
       it
     }
   }
 
-  // Synthetic superscripts and subscripts. Typst scales them down when setting them, and
-  // `context` does not see that size; they are rebuilt with the size set on the text, so
-  // that the rule above picks their optical size.
-  set super(typographic: false) if synthetic-scripts
-  set sub(typographic: false) if synthetic-scripts
+  // Superscripts and subscripts. Typst sets them by scaling the text down (Hanse Modern
+  // does not have the OpenType features sups and subs), and `context` does not see that
+  // size: they would come from the optical size of the text around them, with strokes that
+  // are too thin. They are rebuilt with the size set on the text, so that the rule above
+  // picks their optical size.
   // With size or baseline set to auto, Typst takes the values from the font; these are the
   // ones it used before that: size 0.6em, shift −0.5em (super) and 0.2em (sub).
-  let script(it, func, shift) = if not synthetic-scripts or it.size == 1em { it } else {
+  let script(it, func, shift) = if it.size == 1em { it } else {
     let size = if it.size == auto { 0.6em } else { it.size }
     let baseline = if it.baseline == auto { shift } else { it.baseline }
     func(typographic: false, baseline: baseline, size: 1em, text(size: size, it.body))
@@ -218,21 +204,17 @@
   show super: it => script(it, super, -0.5em)
   show sub: it => script(it, sub, 0.2em)
 
-  // Code: Typst sets it at 0.8 of the surrounding text (a value meant for DejaVu Sans
-  // Mono) and applies that before this rule; raw-size / 0.8 makes up for it.
-  show raw: it => if raw-font == none { it } else {
-    set text(font: normalize(raw-font, families: families), size: raw-size / 0.8 * 1em)
-    it
-  }
+  // Code: the same size as the surrounding text. Typst sets it at 0.8 (a value meant for
+  // DejaVu Sans Mono), and 1.25em makes up for it.
+  show raw: set text(font: mono, size: 1.25em)
 
-  // Equations: Hanse Modern Math in the optical size of the text around them.
-  show math.equation: it => if math-font == none { it } else if math-font == auto {
-    context {
-      set text(font: (font-for("math", text.size, weight: text.weight, families: families), math-fallback))
-      it
-    }
-  } else {
-    set text(font: math-font)
+  // Equations: Hanse Modern Math in the optical size of the text around them. If they were
+  // given another font, they are left alone.
+  show math.equation: set text(font: (math-family, math-fallback))
+  show math.equation: it => context {
+    let fonts = if type(text.font) == array { text.font } else { (text.font,) }
+    if _family-of(fonts.first(), index) != "math" { return it }
+    set text(font: (font-for("math", text.size, weight: text.weight), ..fonts.slice(1)))
     it
   }
 

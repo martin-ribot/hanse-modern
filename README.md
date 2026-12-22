@@ -54,7 +54,7 @@ Copy [`typst/hanse-modern.typ`](typst/hanse-modern.typ) next to your document:
 #show: hm.hanse-modern
 ```
 
-To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. The options are described at the top of the file.
+To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. Other settings, such as the font for code, are changed with Typst's normal rules, described at the top of the file.
 
 ### LaTeX
 
