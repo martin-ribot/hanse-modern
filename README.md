@@ -10,13 +10,13 @@ Hanse Modern is an OpenType family in the Computer Modern tradition, for text an
 - **Weight.** The Sans and Mono are lighter, so that they match the Roman. The bold is no longer extended: it runs about 6% wider than the regular instead of 15%.
 - **Letterforms.** Longer descenders, wider *S* and *Z*, shorter serifs on *E*, *F* and *T*, new cedillas, and a real capital ẞ.
 - **Features.** Small capitals, tabular and proportional figures, lining and old-style figures, slashed zero, fractions, Romanian forms and mark positioning. Not every font has every feature.
-- **Math.** All symbols share the weight of the letters.
+- **Math.** All symbols share the weight of the letters, and there is a complete bold, with large operators and delimiters.
 
 [CHANGES.md](CHANGES.md) has the full list.
 
 ## Fonts
 
-The 81 fonts are in [`fonts/`](fonts). The number in each name is the optical size in points.
+The 88 fonts are in [`fonts/`](fonts). The number in each name is the optical size in points.
 
 | Family | Sizes | Styles |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ The 81 fonts are in [`fonts/`](fonts). The number in each name is the optical si
 | Mono Slant, Mono Caps | 10 | Regular; Oblique (Caps) |
 | Mono Lt, Mono Lt Cond | 10 | Regular, Oblique; Bold, Bold Oblique (Lt) |
 | Mono Prop, Mono Prop Lt | 10 | Regular, Oblique; Bold, Bold Oblique (Prop Lt) |
-| Math | 5, 6, 7, 8, 9, 10, 12, 17 | Regular |
+| Math | 5, 6, 7, 8, 9, 10, 12, 17 | Regular; Bold (5–10, 12) |
 
 `Hanse Modern Math`, without a number, is the 10 pt design.
 
@@ -54,7 +54,7 @@ Copy [`typst/hanse-modern.typ`](typst/hanse-modern.typ) next to your document:
 #show: hm.hanse-modern
 ```
 
-To set text in the Sans, use `#set text(font: hm.sans)`. The options are described at the top of the file.
+To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. The options are described at the top of the file.
 
 ### LaTeX
 
@@ -81,7 +81,7 @@ If you prefer not to install anything, copy `hanse-modern.sty` next to your docu
 \usepackage[path=/path/to/fonts/]{hanse-modern}
 ```
 
-The options `nomath`, `variablett` and `lighttt` work as in the `mlmodern` package. `\boldmath` has no effect yet, but `\symbf` and `\symbfit` give bold letters.
+The options `nomath`, `variablett` and `lighttt` work as in the `mlmodern` package. `\boldmath` sets whole formulas in bold; `\symbf` and `\symbfit` give single bold letters.
 
 ### Other programs
 

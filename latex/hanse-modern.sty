@@ -181,7 +181,7 @@
 \RequirePackage{unicode-math}
 
 % As in mlmodern, each symbol uses the design of its own size, both in the formula and in
-% its superscripts and subscripts.
+% its superscripts and subscripts. The bold fonts are for \boldmath.
 \hansemodern@set\setmathfont{HanseModernMath10-Regular}{
   SizeFeatures = {
     {Size=-5.5,    Font=HanseModernMath5-Regular},
@@ -191,7 +191,17 @@
     {Size=8.5-9.5, Font=HanseModernMath9-Regular},
     {Size=9.5-11,  Font=HanseModernMath10-Regular},
     {Size=11-15,   Font=HanseModernMath12-Regular},
-    {Size=15-,     Font=HanseModernMath17-Regular}}}
+    {Size=15-,     Font=HanseModernMath17-Regular}},
+  BoldFont = HanseModernMath10-Bold,
+  BoldFeatures = {
+    SizeFeatures = {
+      {Size=-5.5,    Font=HanseModernMath5-Bold},
+      {Size=5.5-6.5, Font=HanseModernMath6-Bold},
+      {Size=6.5-7.5, Font=HanseModernMath7-Bold},
+      {Size=7.5-8.5, Font=HanseModernMath8-Bold},
+      {Size=8.5-9.5, Font=HanseModernMath9-Bold},
+      {Size=9.5-11,  Font=HanseModernMath10-Bold},
+      {Size=11-,     Font=HanseModernMath12-Bold}}}}
 
 % Primes are always superscripts, so they use the forms drawn for that position. The
 % ranges end in codes that are not math symbols because unicode-math drops a range once it
@@ -200,7 +210,20 @@
   range = {"2032-"2039,"2057-"2058},
   SizeFeatures = {
     {Size=-5.5, Style=MathScriptScript},
-    {Size=5.5-, Style=MathScript}}}
+    {Size=5.5-, Style=MathScript}},
+  BoldFont = HanseModernMath10-Bold,
+  BoldFeatures = {
+    SizeFeatures = {
+      {Size=-5.5, Style=MathScriptScript},
+      {Size=5.5-, Style=MathScript}}}}
+
+% Without this, fontspec takes \mathbf and \mathit from the regular weight in \boldmath.
+% \setboldmathrm still has priority.
+\AtBeginDocument{%
+  \expandafter\ifx\csname g__fontspec_bfmathrm_tl\endcsname\@empty
+    \SetMathAlphabet\mathbf{bold}{\encodingdefault}{\rmdefault}{\bfdefault}{\shapedefault}%
+    \SetMathAlphabet\mathit{bold}{\encodingdefault}{\rmdefault}{\bfdefault}{\itdefault}%
+  \fi}
 
 % unicode-math changes the script sizes of the main text size. These are LaTeX's own.
 \DeclareMathSizes{\@xpt}{\@xpt}{7}{5}

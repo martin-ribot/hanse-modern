@@ -25,6 +25,7 @@
 //                 Only used with raw-font; Typst itself sets code at 0.8.
 //   math-font:    auto uses Hanse Modern Math in the optical size of the text around the
 //                 equation; a font name uses that font; none keeps Typst's own.
+//                 For bold: #show math.equation: set text(weight: "bold")
 //   strong-delta: how much strong (*...*) adds to the weight; same value as in Typst.
 //   synthetic-scripts: true sets superscripts and subscripts by scaling the text down
 //                 (with its own optical size) instead of using the glyphs of the font,
@@ -56,6 +57,7 @@
 //   Sans: regular and italic (oblique) in 8–17; bold and bold italic only in 10.
 //   Mono: regular in 8–12; italic only in 10. The bold is in another family,
 //   Mono Lt (light), only in 10.
+//   Math: regular in 5–17; bold up to 12.
 // If a variant does not exist in the size needed, the closest one that has it is used:
 // a 20 pt bold comes from Roman 12, and a 6 pt italic from Roman 7.
 // cuts: the sizes (in pt) where one optical size gives way to the next, one fewer than
@@ -88,6 +90,7 @@
     // Same cuts as the Roman, so that equations change size together with the text.
     regular: (name: "Hanse Modern Math", sizes: (5, 6, 7, 8, 9, 10, 12, 17),
       cuts: (5.5, 6.5, 7.5, 8.5, 9.5, 11, 15)),
+    bold: (name: "Hanse Modern Math", sizes: (5, 6, 7, 8, 9, 10, 12)),
   ),
 )
 
@@ -225,7 +228,7 @@
   // Equations: Hanse Modern Math in the optical size of the text around them.
   show math.equation: it => if math-font == none { it } else if math-font == auto {
     context {
-      set text(font: (font-for("math", text.size, families: families), math-fallback))
+      set text(font: (font-for("math", text.size, weight: text.weight, families: families), math-fallback))
       it
     }
   } else {
