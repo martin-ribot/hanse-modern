@@ -1,6 +1,6 @@
 # Changes from MLModern
 
-Hanse Modern 1.000 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters.
+Hanse Modern 1.001 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters.
 
 ## Whole family
 
