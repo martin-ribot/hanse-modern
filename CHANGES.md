@@ -65,4 +65,5 @@ Hanse Modern 1.001 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
   - Upright letters, figures and text signs from the Roman Bold.
   - All other symbols, large operators, delimiters and extensible pieces thickened to match, along with fraction and radical rules.
 - Double-struck letters, digits and signs (72) replaced with ones with serifs in all Math fonts, Regular and Bold, with versions for subscripts and superscripts. They are based on New Computer Modern Math (its stylistic set `ss03`), adapted to the widths, stems and serifs of each size; ⅀ and ℼ redrawn from Σ and π. The geometric ones of Latin Modern Math are kept in `ss01`.
+- Math accents of the upright capitals moved to the position they have in the Roman.
 - Math circumflex lowered by 72; flattened accents (`flac`) used from a height of 600.
