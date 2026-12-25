@@ -54,7 +54,7 @@ Copy [`typst/hanse-modern.typ`](typst/hanse-modern.typ) next to your document:
 #show: hm.hanse-modern
 ```
 
-To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. Other settings, such as the font for code, are changed with Typst's normal rules, described at the top of the file.
+Double-struck letters such as ℝ have serifs; for the geometric ones, without serifs, use `#show: hm.hanse-modern.with(geometric-bb: true)`. To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. Other settings, such as the font for code, are changed with Typst's normal rules, described at the top of the file.
 
 ### LaTeX
 
@@ -81,9 +81,11 @@ If you prefer not to install anything, copy `hanse-modern.sty` next to your docu
 \usepackage[path=/path/to/fonts/]{hanse-modern}
 ```
 
-The options `nomath`, `variablett` and `lighttt` work as in the `mlmodern` package. `\boldmath` sets whole formulas in bold; `\symbf` and `\symbfit` give single bold letters.
+The options `nomath`, `variablett` and `lighttt` work as in the `mlmodern` package. `\boldmath` sets whole formulas in bold; `\symbf` and `\symbfit` give single bold letters. Double-struck letters (`\mathbb`) have serifs; the option `geometric-bb` gives the geometric ones, without serifs.
 
 ### Other programs
+
+The geometric double-struck letters are in the stylistic set `ss01`.
 
 Choose the family closest to your text size, such as Hanse Modern Roman 10 for body text and Hanse Modern Roman 17 for titles.
 
@@ -93,7 +95,7 @@ Hanse Modern is distributed under the [LaTeX Project Public License 1.3c](LICENS
 
 - MLModern 1.2 and 2.0a, by Daniel Benjamin Miller
 - Latin Modern and Latin Modern Math, by B. Jackowski, J. M. Nowacki, P. Strzelczyk and P. Pianowski
-- New Computer Modern, by Antonis Tsolomitis: capital ẞ, extended Latin in the Sans, some small capitals
+- New Computer Modern, by Antonis Tsolomitis: capital ẞ, extended Latin in the Sans, some small capitals, double-struck letters
 - TeX Gyre Schola, Heros and Cursor, by B. Jackowski and J. M. Nowacki: cedillas
 
 This is a modified version, not an official release of any of these fonts, and their authors do not support it. Please report problems here. The original MLModern is available from [CTAN](https://ctan.org/pkg/mlmodern).

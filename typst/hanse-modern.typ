@@ -18,9 +18,11 @@
 //
 // Text in other fonts is left alone, so fonts can be mixed freely.
 //
-// hanse-modern() has a single argument, font: the text family (roman by default; none
-// leaves it unchanged). Everything else is changed with Typst's normal rules, placed after
-// the one above:
+// hanse-modern() has two arguments:
+//   font: the text family (roman by default; none leaves it unchanged).
+//   geometric-bb: true sets double-struck letters (ℝ, bb(R)) in the geometric style, without
+//   serifs.
+// Everything else is changed with Typst's normal rules, placed after the one above:
 //   #show raw: set text(font: "DejaVu Sans Mono", size: 0.8em)     // code
 //   #show math.equation: set text(font: "New Computer Modern Math") // equations
 //   #show math.equation: set text(weight: "bold")                  // bold equations
@@ -156,7 +158,7 @@
 
 // ───────────────────────── Show rule
 
-#let hanse-modern(font: roman, body) = {
+#let hanse-modern(font: roman, geometric-bb: false, body) = {
   let index = _family-index(families)
 
   set text(font: normalize(font)) if font != none
@@ -215,6 +217,7 @@
     let fonts = if type(text.font) == array { text.font } else { (text.font,) }
     if _family-of(fonts.first(), index) != "math" { return it }
     set text(font: (font-for("math", text.size, weight: text.weight), ..fonts.slice(1)))
+    set text(stylistic-set: 1) if geometric-bb
     it
   }
 
