@@ -11,6 +11,7 @@
 %   nomath       leaves the math fonts alone
 %   variablett   proportional typewriter font (Mono Prop) for \ttfamily
 %   lighttt      light typewriter font (Mono Lt) for \ttfamily
+%   geometric-bb geometric double-struck letters (\mathbb) instead of those with serifs
 %   path=DIR/    folder with the .otf files, with the final slash
 %
 % The first three are also options of the mlmodern package. The sizes where one design
@@ -28,11 +29,13 @@
 \newif\ifhansemodern@math \hansemodern@mathtrue
 \newif\ifhansemodern@variablett
 \newif\ifhansemodern@lighttt
+\newif\ifhansemodern@geometricbb
 \def\hansemodern@common{Extension=.otf}
 \DeclareKeys[hansemodern]{
   nomath.code     = \hansemodern@mathfalse,
   variablett.code = \hansemodern@variabletttrue,
   lighttt.code    = \hansemodern@lighttttrue,
+  geometric-bb.code = \hansemodern@geometricbbtrue,
   path.code       = \def\hansemodern@common{Extension=.otf, Path=#1}
 }
 \ProcessKeyOptions[hansemodern]
@@ -179,6 +182,10 @@
 \ifhansemodern@math\else\expandafter\endinput\fi
 
 \RequirePackage{unicode-math}
+
+\ifhansemodern@geometricbb
+  \edef\hansemodern@common{\hansemodern@common, StylisticSet=1}
+\fi
 
 % As in mlmodern, each symbol uses the design of its own size, both in the formula and in
 % its superscripts and subscripts. The bold fonts are for \boldmath.
