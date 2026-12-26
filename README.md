@@ -54,7 +54,9 @@ Copy [`typst/hanse-modern.typ`](typst/hanse-modern.typ) next to your document:
 #show: hm.hanse-modern
 ```
 
-Double-struck letters such as ℝ have serifs; for the geometric ones, without serifs, use `#show: hm.hanse-modern.with(geometric-bb: true)`. To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. Other settings, such as the font for code, are changed with Typst's normal rules, described at the top of the file.
+Double-struck letters such as ℝ have serifs; for the geometric ones, without serifs, use `#show: hm.hanse-modern.with(geometric-bb: true)`. To set text in the Sans, use `#set text(font: hm.sans)`. For bold equations, use `#show math.equation: set text(weight: "bold")`. Other settings, such as the font for code, are changed with Typst's normal rules.
+
+After text emphasized with `_..._`, the library adds a small space, so that the slanted last letter does not run into what follows, as `\textit` does in LaTeX. To turn it off, use `#show: hm.hanse-modern.with(italic-correction: false)`.
 
 ### LaTeX
 

@@ -13,25 +13,19 @@
 // including text resized with `set text(size: ...)`, headings, footnotes, superscripts,
 // code and equations. To change the family, name any size of the new one; the number is
 // corrected automatically:
-//   #set text(font: hm.sans)            // or "Hanse Modern Sans 10", it is the same
+//   #set text(font: hm.sans)
 //   #show heading: set text(font: hm.sans)
 //
 // Text in other fonts is left alone, so fonts can be mixed freely.
 //
-// hanse-modern() has two arguments:
+// hanse-modern() has three arguments:
 //   font: the text family (roman by default; none leaves it unchanged).
 //   geometric-bb: true sets double-struck letters (ℝ, bb(R)) in the geometric style, without
 //   serifs.
-// Everything else is changed with Typst's normal rules, placed after the one above:
-//   #show raw: set text(font: "DejaVu Sans Mono", size: 0.8em)     // code
-//   #show math.equation: set text(font: "New Computer Modern Math") // equations
-//   #show math.equation: set text(weight: "bold")                  // bold equations
-//   #set strong(delta: 200)                                        // weight added by *...*
+//   italic-correction: true (the default) adds a little space after emphasized text, so that
+//   the slanted last letter does not eat into the word space, except before a comma, a
+//   period, a colon or a semicolon; false turns it off.
 //
-// Separate functions, for when the name of a specific font is needed (use them inside
-// `context`):
-//   font-for("sans", 14pt, weight: "bold")  → "Hanse Modern Sans 10"
-//   optical-size(14pt)                       → 12 (the Roman changes to 17 at 15pt)
 //
 // Copyright 2026 by Martín Rincón Botero.
 // This work may be distributed and/or modified under the conditions of the LaTeX Project
@@ -39,9 +33,6 @@
 
 // ───────────────────────── Families and sizes
 
-// Names ready for `set text(font: ...)`. Any size works, because the library corrects it;
-// 10 is used because it exists in every family and variant. The math one is not called
-// `math`, so as not to hide Typst's math module.
 #let roman = "Hanse Modern Roman 10"
 #let sans = "Hanse Modern Sans 10"
 #let mono = "Hanse Modern Mono 10"
@@ -96,7 +87,7 @@
 // ───────────────────────── Choosing the size
 
 // Picks the optical size for a text size. cuts: where each optical size gives way to the
-// next; none puts them halfway. The defaults are those of the Roman: 9.5–11pt → 10,
+// next. The defaults are those of the Roman: 9.5–11pt → 10,
 // 11–15pt → 12, 15pt or more → 17.
 #let optical-size(size, sizes: families.roman.regular.sizes, cuts: families.roman.regular.cuts) = {
   let pt = size.to-absolute() / 1pt
@@ -156,9 +147,81 @@
   if is-hanse and name.match(regex("\\s\\d+$")) == none { name + " 10" } else { name }
 }
 
+// ───────────────────────── Italic correction
+
+// How far the last letter of an italic leans past its own width, in em, measured on the
+// fonts (Roman 10 and 12 Italic, Sans 10 and 12 Oblique). Typst does not correct this when
+// going from italic to upright. Letters not listed lean less than 0.02em and get nothing.
+// Capped at 0.1em (the Roman f leans 0.155em). The mono needs no correction.
+#let _overhangs = (
+  roman: (
+    ("acesàåçèøąċėęşǞǠȁșȧȷΦṣạảẹ", 0.02),
+    ("DOQhmnuµ¹ÐÒÓÔÕÖÞâðôùúûüĎĐħįıĽńņŋŌŎŐūůųǑǜǪȅȌȕȪȬȮȰΘΟḌḎḥḫṃṅṇṎṐṒầậẻỌỎỐỒồỖỘộụủ", 0.03),
+    ("%Bgvwy¼¾áäñóöāġģňōŵŷǿΒṑẁẃẅẪỳỵỷﬁ", 0.04),
+    ("&0289?GkqtßìýÿĜĞĠĢķĿłţŧŭǝǦǴțəΩṭṯﬃ", 0.05),
+    ("\"'3P]dijlxêăļŏũǔǖɘΡḍḏḷṻẞấằẳẴặềệịốỔ†⟧ﬂﬄ", 0.06),
+    ("56zØãéëõēĝĳűżƠǎǒǟǻǾȫȭΨḕẓẨắỚỜỞỠỢ”‡⁆", 0.07),
+    ("!*ESrªÆÈÉÊËĉĒĔĖĘĚŊőŒŕŗŚŜŝŞŠơǡǵǼȄȑȘȱΕΣΥḔḖṏṓṙṛṢṹẸẺẼẾếỀỄỆớờởỡợỹ’", 0.08),
+    ("FX°²ćđĕěĥśźǘǚΓΧṝẽ", 0.09),
+    ("7CHIJKMNTUVWYZf³ºÇÌÍÎÏÑÙÚÛÜÝíîïĆĈĊČčďğĤĦĨĩĪīĬĭĮİĲĴĵĶĺľŀŃŅŇřšŢŤťŦŨŪŬŮŰŲŴŶŸŹŻŽžſƎƒ", 0.1),
+    ("ƯưǏǐǓǕǗǙǛǧǰȈȉȔȚΖΗΙΚΜΝΞΠΤḗḤḦḧḪḮḯḹṂṄṆṬṮṸṺẀẂẄẒẗẩẫẵỂểễỈỉỊổỗỤỦỨứỪừỬửỮữỰựỲỴỶỸﬀ", 0.1),
+  ),
+  sans: (
+    ("?GIPU]jkzÙÚÛÜßõĂĜĞĠĢĥĮĳķŔŨŪūŬŭŮŰűŲżƗƜƧƴƶƹƺǈǉǋǌǒǓǕǙǛǦǩǲǳǴǺȇȔȖȺɀɁɄɖʒΙΡΥḠḬḱḳḵṏṖṤṲṴṶ", 0.02),
+    ("ṺṻẑẓẕẞẤầẰẲẶỊỤỦ⁆", 0.02),
+    ("*JdgilÌãéĉĝğġģĦįĲļōŏőťƻǇǊǎǗǞǠǧǭǵɈɉΨḍḏḑḓḭḷḻḽṑṓṹịⱱﬁﬂﬃﬄ", 0.03),
+    ("Crvwxy°³ÁÇýÿāăĆĈĊČİŗŝŵŷźƐơƢǚȑȻɍɏɓɣḡṍṔṙṛṟṸṽṿẁẃẅẇẉẋẍẏẘẙẪẮằẳặềốớờởỡợỳỵỷỹỿ", 0.04),
+    ("EXª²ºÆÈÉÊËćĒēĔĖĘĚěłŒŚžƋƘƩƵǅǆǖǢǻǼȄȆȢȤȨȳȴȼɆɇΕΣΧḈḔḘḚḜẊẌẟấẴẸẺẼẽẾỀỄỆỗỻ", 0.05),
+    ("7FZĕŀŕśŹŻŽƎƑƙƥƬƭǄǱȫȱΓΖΞḞṥẐẒẔắế", 0.06),
+    ("čƌƮƱƳƷƸǟǡǮǯȣȭȾḉḋṧẨẫẵ", 0.07),
+    ("TđšŢŤŦǘȚΤḕḖḗḝṪṬṮṰỂễỉổ", 0.08),
+    ("KVWïĶŴưǨȉΚḰḲḴṼṾẀẂẄẆẈẩứừửữựỾ", 0.09),
+    ("YfÍÎÏÝíîďĨĩĪīĬĭĴĵĺľřŶŸſƇƈƒƓƔƯǏǐǰǷȈȊȋȓȲɎɗɠʃḟḮḯḹṝẎẛẜẝểỈỨỪỬỮỰỲỴỶỸﬀ", 0.1),
+  ),
+)
+#let _corrections = {
+  let tables = (:)
+  for (family, groups) in _overhangs {
+    let table = (:)
+    for (letters, amount) in groups {
+      for c in letters.clusters() { table.insert(c, amount * 1em) }
+    }
+    tables.insert(family, table)
+  }
+  tables
+}
+
+// No correction before these: they sit low, clear of the slanted letter. LaTeX leaves it out
+// only before a comma and a period (\nocorrlist).
+#let _low-punctuation = (".", ",", ";", ":", "…")
+
+// Where the last correction ended and how much it added: (location, length).
+#let _last-correction = state("hanse-modern-italic-correction", none)
+
+// Whether two locations are at the same point of the same line.
+#let _same-point(a, b) = {
+  let (p, q) = (a.position(), b.position())
+  p.page == q.page and calc.abs((p.x - q.x) / 1pt) < 0.1 and calc.abs((p.y - q.y) / 1pt) < 0.1
+}
+
+// Typst allows a line break after h(); the word joiner prevents it (_in_útil).
+#let _joined-space(amount) = { h(amount); sym.wj }
+
+#let _or-empty(x) = if x == none { "" } else { x }
+
+// Last character of a piece of content; none if it does not end in plain text.
+#let _last-char(it) = {
+  if type(it) == str { it.clusters().at(-1, default: none) }
+  else if type(it) != content { none }
+  else if it.func() == text { _last-char(it.text) }
+  else if it.has("children") { if it.children.len() > 0 { _last-char(it.children.last()) } }
+  else if it.has("child") { _last-char(it.child) }
+  else if it.func() in (strong, emph, link) { _last-char(it.body) }
+}
+
 // ───────────────────────── Show rule
 
-#let hanse-modern(font: roman, geometric-bb: false, body) = {
+#let hanse-modern(font: roman, geometric-bb: false, italic-correction: true, body) = {
   let index = _family-index(families)
 
   set text(font: normalize(font)) if font != none
@@ -174,8 +237,33 @@
     }
   }
   show emph: it => context {
-    set text(style: if text.style == "normal" { "italic" } else { "normal" })
+    let to-italic = text.style == "normal"
+    let fonts = if type(text.font) == array { text.font } else { (text.font,) }
+    let table = _corrections.at(_or-empty(_family-of(fonts.first(), index)), default: (:))
+    set text(style: if to-italic { "italic" } else { "normal" })
     it.body
+    if italic-correction and to-italic {
+      // A letter typed with a combining accent counts as its precomposed form, or else as
+      // its base letter.
+      let last = _or-empty(_last-char(it.body)).normalize(form: "nfc")
+      let space = table.at(last, default: table.at(last.codepoints().at(0, default: ""), default: none))
+      if space != none {
+        _joined-space(space)
+        // `context` again, to get the location after the space and not before the emph.
+        context _last-correction.update((here(), space.to-absolute()))
+      }
+    }
+  }
+
+  // emph cannot see what follows it, so it always adds the correction, and the punctuation
+  // takes it back if it starts right where the correction ended.
+  show text: it => {
+    if not italic-correction or it.text.clusters().at(0, default: "") not in _low-punctuation { return it }
+    context {
+      let last = _last-correction.get()
+      if last != none and _same-point(last.first(), here()) { _joined-space(-last.last()) }
+      it
+    }
   }
 
   // The main rule: each text in a family of the table gets its optical size and variant.
