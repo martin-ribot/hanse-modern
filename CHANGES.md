@@ -1,12 +1,12 @@
 # Changes from MLModern
 
-Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
+Hanse Modern 1.200 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
 
 ## Whole family
 
 - Renamed from MLModern to Hanse Modern, with its own version number.
-- Capital ẞ (U+1E9E) added in the text fonts, based on New Computer Modern.
-- Combining ogonek and mark positioning (`ccmp`, `mark`) added. Combining accents are placed over each letter and kept clear of tall letters, small capitals and the bar of Ø; i and j lose their dot under them.
+- Capital ẞ (U+1E9E) added in the text fonts, based on New Computer Modern; in the italics, slanted 14 degrees like the other capitals.
+- Combining ogonek and mark positioning (`ccmp`, `mark`) added. Combining accents are placed over each letter and kept clear of tall letters, small capitals and the bar of Ø; i and j lose their dot under a combining accent also where no ready-made letter existed, as in j̄ or i̊. The combining dot below (U+0323) is placed under each letter and below its descender.
 - Descenders set to one depth: 225 for p and q, 232 for g, j and y; ¿ and ¡ lowered to match (not in the caps fonts, Sans Demi Cond, Sans Quot, or the math italic of subscripts and superscripts).
 - Ŧ ŧ added to Roman, Mono and Math; Ŧ redrawn in the Sans.
 - Bar of ø shortened (not in the caps fonts).
@@ -27,7 +27,7 @@ Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Word space reduced to 80%.
 - Italic capitals moved left to align with the upright ones (Italic and Bold Italic).
 - Bold narrowed to 1.06 times the width of the regular (it was about 1.15); Bold Italic to 1.087 times the italic (it was about 1.16).
-- Bold, Slant Bold and Bold Italic: stems made heavier within the same advances.
+- Bold, Slant Bold and Bold Italic: stems made heavier within the same advances. Dot below (ọ, ụ, ṣ and others) lowered to the line of the descenders. White speck between the horn and the letter closed in ư and Ư (in Bold Italic, only Ư).
 - æ and ǽ redrawn with a two-storey a in Italic, Bold Italic and Unsl.
 - S and Z widened. Upper serifs of E, F, Œ and Æ and serifs of T shortened. Ǝ redrawn as the mirror image of E.
 - Side bearings reduced: b (except in Caps), t (Regular, Bold, Slant and Dunh), u and U (Regular and Bold).
@@ -39,6 +39,7 @@ Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Kerning of diagonals, K, X and T with round letters tightened (not in Italic or Unsl).
 - Cedilla replaced with one based on TeX Gyre Schola.
 - Small capitals (`smcp`, `c2sc`) added: from Roman Caps 10 in Roman and Slant 10, 12 and 17; from New Computer Modern in Bold, Italic, Bold Italic and Slant Bold 10.
+- ß in small capitals is a small capital ẞ instead of SS, also in Roman Caps.
 - Small-cap accents corrected; dieresis corrected in the bold and small caps; Ǖ ǖ added.
 
 ## Sans
@@ -53,7 +54,7 @@ Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Kerning of V, and of L with round capitals, revised.
 - Side bearings of A, J, K, T, U and Z reduced; also those of B and P (except in Sans Quot), C and G (regular weight of Sans 8 to 17), and V, X and Y (Bold, Demi Cond and Quot).
 - Extended Latin added, based on New Computer Modern Sans.
-- Small capitals (`smcp`, `c2sc`) added in Sans 8 to 17, with accented letters and kerning.
+- Small capitals (`smcp`, `c2sc`) added in Sans 8 to 17, with accented letters, a small capital ẞ for ß, and kerning.
 - Cedilla replaced with one based on TeX Gyre Heros.
 
 ## Mono
@@ -61,9 +62,10 @@ Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Outlines replaced with those of Latin Modern Mono, which are lighter.
 - O, Q and G widened within the same advance in the fixed-width fonts.
 - Mono Prop: word space reduced to 80%, letters set 14 closer on each side, b and t set closer, S and Z widened.
-- Letter a moved right by 12 in Mono Lt Cond.
+- Letter *a* moved right by 12 in Mono Lt Cond.
 - æ and ǽ redrawn with a two-storey a in Mono 10 Italic.
 - Hook above (ả, ỏ and others) kept clear of the letter.
+- Mono Caps: ß is a small capital ẞ in one cell instead of SS; marks of ĥ, ḥ and ḧ moved to the middle of the letter.
 - Cedilla replaced with one based on TeX Gyre Cursor.
 
 ## Math
@@ -74,7 +76,7 @@ Hanse Modern 1.100 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Letters and signs that came from the 10 pt design redrawn from the Roman of each size.
 - Math 5, 6, 7, 8, 9, 10 and 12 Bold added, with the same characters as the Regular:
   - Italic and Greek letters and basic symbols from the bold math fonts of MLModern (5, 7 and 10 pt), narrowed like the Roman Bold and Bold Italic: letters 1.09 times the width of the Regular, symbols 1.05 to 1.08. The weight of 6, 8 and 9 was adjusted to fit between them; 12 is based on the 10 pt design.
-  - Upright letters, figures and text signs from the Roman Bold; the stems of the other letters thickened to match.
+  - Upright letters, figures and text signs from the Roman Bold, with its lowered dot below; the stems of the other letters thickened to match.
   - All other symbols, large operators, delimiters and extensible pieces thickened to match, along with fraction and radical rules.
 - Bold letters and digits of the Regular (`\symbf`, `\symbfit`) taken from the Bold of the same size.
 - Assembled delimiters ([ ] { } ( ) ⌈ ⌉ ⌊ ⌋) corrected, so that their pieces join without gaps and reach the requested height.

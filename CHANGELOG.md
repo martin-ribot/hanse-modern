@@ -2,6 +2,15 @@
 
 Changes in each version of Hanse Modern, newest first. Lengths are in thousandths of an em. For the full list of differences from MLModern, see [CHANGES.md](CHANGES.md).
 
+## 1.200 – 2026-12-27
+
+- **ß in small capitals.** *ß* is now a small capital *ẞ* instead of SS, in all the fonts with small capitals. In the Sans and Roman, a capital *ẞ* turned into a small capital (`c2sc`) also takes this form. German text in small capitals may break into lines differently.
+- **Dot below.** The combining dot below (U+0323) is placed under each letter, as in *ẉ* or *ḳ*, in all fonts.
+- **Letters with horn.** In the fixed-width Mono, a bug was fixed that made the horn of *Ơ* separate from the *O*. The same in the small capital *ơ* of Mono Caps 10. In the bolds of the Roman and the Math, a small white speck between the horn and the letter in *ư* and *Ư* was closed.
+- **Cleaner outlines.** *S* and *Z* in the Roman, Mono Prop and Math, *S*, *Z*, *C* and *G* in the Sans, and *O*, *Q* and *G* in the Mono no longer show small nicks and uneven edges at large sizes.
+
+Smaller corrections: accents of the Vietnamese small capitals with horn, such as *ớ* and *ử*, raised clear of the letter in Roman and Slant 10, 12 and 17, Roman Caps 10 and, for the hook, Mono Caps 10; marks of *ĥ*, *ḥ* and *ḧ* in Mono Caps 10 moved to the middle of the letter; and capital *ẞ* of the italics now slants at the correct angle.
+
 ## 1.100 – 2026-12-26
 
 - **Kerning.** Many pairs of lowercase letters revised in the Roman, upright and italic, such as *oa*, *eo*, *fa* and *rn*. Kerning added between letters and punctuation in the Roman, the Sans and Mono Prop. Capitals no longer run into accented letters such as *ï* and *ī*.
