@@ -16,8 +16,6 @@
 //   #set text(font: hm.sans)
 //   #show heading: set text(font: hm.sans)
 //
-// Text in other fonts is left alone, so fonts can be mixed freely.
-//
 // hanse-modern() has three arguments:
 //   font: the text family (roman by default; none leaves it unchanged).
 //   geometric-bb: true sets double-struck letters (ℝ, bb(R)) in the geometric style, without
@@ -195,14 +193,11 @@
 // only before a comma and a period (\nocorrlist).
 #let _low-punctuation = (".", ",", ";", ":", "…")
 
-// Where the last correction ended and how much it added: (location, length).
+// How much the last correction added, while nothing has been set after it; none otherwise.
+// This deliberately does not compare positions on the page: the correction can change line
+// breaks, and with them the positions, and in documents with margin notes Typst then ran out
+// of attempts ("document did not converge").
 #let _last-correction = state("hanse-modern-italic-correction", none)
-
-// Whether two locations are at the same point of the same line.
-#let _same-point(a, b) = {
-  let (p, q) = (a.position(), b.position())
-  p.page == q.page and calc.abs((p.x - q.x) / 1pt) < 0.1 and calc.abs((p.y - q.y) / 1pt) < 0.1
-}
 
 // Typst allows a line break after h(); the word joiner prevents it (_in_útil).
 #let _joined-space(amount) = { h(amount); sym.wj }
@@ -249,21 +244,28 @@
       let space = table.at(last, default: table.at(last.codepoints().at(0, default: ""), default: none))
       if space != none {
         _joined-space(space)
-        // `context` again, to get the location after the space and not before the emph.
-        context _last-correction.update((here(), space.to-absolute()))
+        _last-correction.update(space.to-absolute())
       }
     }
   }
 
   // emph cannot see what follows it, so it always adds the correction, and the punctuation
-  // takes it back if it starts right where the correction ended.
+  // takes it back if it comes right after. Any text, quote or equation in between clears the
+  // correction. A space cannot be detected, so in "_word_ …" it is taken back too.
   show text: it => {
-    if not italic-correction or it.text.clusters().at(0, default: "") not in _low-punctuation { return it }
-    context {
-      let last = _last-correction.get()
-      if last != none and _same-point(last.first(), here()) { _joined-space(-last.last()) }
-      it
+    if not italic-correction { return it }
+    if it.text.clusters().at(0, default: "") in _low-punctuation {
+      context {
+        let last = _last-correction.get()
+        if last != none { _joined-space(-last) }
+      }
     }
+    it
+    _last-correction.update(none)
+  }
+  show selector.or(smartquote, math.equation): it => {
+    it
+    if italic-correction { _last-correction.update(none) }
   }
 
   // The main rule: each text in a family of the table gets its optical size and variant.
