@@ -4,7 +4,7 @@ Changes in each version of Hanse Modern, newest first. Lengths are in thousandth
 
 ## 1.202 – 2026-12-28
 
-- **Typst library.** A bug was fixed where the small space after text emphasized with `_..._` could keep Typst from settling the layout, with the warning "document did not converge within five attempts", in documents with margin notes. The space is now also left out when a normal space and then low punctuation follow, as in `_word_ …`.
+- **Typst library.** A bug was fixed where the small space after text emphasized with `_..._` could keep Typst from settling the layout, with the warning "document did not converge within five attempts", in documents with margin notes. The library does not add this space before a comma, a period or an ellipsis, as in `_word_,`. It now also leaves it out if you type a space before the sign, as in `_word_ …`.
 
 The fonts change only in their version number.
 
