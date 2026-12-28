@@ -1,6 +1,6 @@
 # Changes from MLModern
 
-Hanse Modern 1.202 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
+Hanse Modern 1.203 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
 
 ## Whole family
 
@@ -22,6 +22,7 @@ Hanse Modern 1.202 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Bar of the slashed zero kept inside the figure; slashed old-style zero added.
 - Proportional and old-style figures set closer (not in the fixed-width Mono).
 - Kerning extended to accented letters outside the T1 encoding, and added between letters and punctuation (not in the fixed-width Mono).
+- Hyphen, en dash and em dash set closer to letters with a stem and to A, and the dashes also to T, V, W and Y (not in the fixed-width Mono).
 - Capitals opened before an accented i or j where the accent touched them or nearly did (not in the Mono).
 
 ## Roman
@@ -33,11 +34,13 @@ Hanse Modern 1.202 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - æ and ǽ redrawn with a two-storey a in Italic, Bold Italic and Unsl.
 - S and Z widened. Upper serifs of E, F, Œ and Æ and serifs of T shortened. Ǝ redrawn as the mirror image of E.
 - Side bearings reduced: b (except in Caps), t (Regular, Bold, Slant and Dunh), u and U (Regular and Bold).
+- Middle arm of E, F, Æ, Œ and Ǝ lengthened in Bold, Slant Bold, Bold Italic and Demi, also in the small capitals.
 - E, Æ and Œ given more space on the right (not in Italic or Unsl).
 - Touching pairs separated, such as f + h and q + j. Kerning with j revised.
 - Demi: letters set 14 farther apart; t, u and j spaced as in the Bold.
 - s given more space on the left and r slightly less on the right (not in Italic, Unsl or Caps; r not in Roman 5 Regular, 5 Bold and 7 Bold).
 - Kerning of a, e, f and o with lowercase letters revised in the upright and slanted fonts; kerning of lowercase letters, and of capitals with lowercase, revised and completed in Italic, Bold Italic and Unsl.
+- F set closer to i and í (not in Caps), and also to ì in Italic, Bold Italic and Unsl.
 - Kerning of diagonals, K, X and T with round letters tightened (not in Italic or Unsl).
 - Cedilla replaced with one based on TeX Gyre Schola.
 - Small capitals (`smcp`, `c2sc`) added: from Roman Caps 10 in Roman and Slant 10, 12 and 17; from New Computer Modern in Bold, Italic, Bold Italic and Slant Bold 10.

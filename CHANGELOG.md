@@ -2,6 +2,13 @@
 
 Changes in each version of Hanse Modern, newest first. Lengths are in thousandths of an em. For the full list of differences from MLModern, see [CHANGES.md](CHANGES.md).
 
+## 1.203 – 2026-12-29
+
+- **Hyphen beside stems.** The hyphen is now closer to the letters with a stem, on both sides, in the Roman, the Sans and Mono Prop. In the italics this changes fewer letters. Lines with hyphens may break differently.
+- **Dashes beside letters.** The same for the en dash and the em dash (– —), as in *e–b*, *n—o* or *Madrid–Paris*. They are also closer to *A*, *T*, *V*, *W* and *Y*, as in *—Ana—* or *Paris–Vienna*. *A* is closer to the hyphen too, and so is *W* before it in Sans Quotation. Two equal dashes in a row still make one line. Lines with dashes may break differently.
+- **F before i.** The *i* stood apart from the *F*, as in *Final*, while the *r* of *Frente* was close to it. *Fi* and *Fí* are now closer in all the Roman except the Caps.
+- **Middle arm of E and F.** In the bolds of the Roman and the Math and in Roman Demi, the middle arm was shorter for its letter than in the regular fonts. It now has the same proportion to the top arm as in the regular of the same size. The same in the accented letters, *Æ*, *Œ*, *Ǝ*, the small capitals and the bold letters of the regular Math.
+
 ## 1.202 – 2026-12-28
 
 - **Typst library.** A bug was fixed where the small space after text emphasized with `_..._` could keep Typst from settling the layout, with the warning "document did not converge within five attempts", in documents with margin notes. The library does not add this space before a comma, a period or an ellipsis, as in `_word_,`. It now also leaves it out if you type a space before the sign, as in `_word_ …`.
