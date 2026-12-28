@@ -2,6 +2,12 @@
 
 Changes in each version of Hanse Modern, newest first. Lengths are in thousandths of an em. For the full list of differences from MLModern, see [CHANGES.md](CHANGES.md).
 
+## 1.202 – 2026-12-28
+
+- **Typst library.** A bug was fixed where the small space after text emphasized with `_..._` could keep Typst from settling the layout, with the warning "document did not converge within five attempts", in documents with margin notes. The space is now also left out when a normal space and then low punctuation follow, as in `_word_ …`.
+
+The fonts change only in their version number.
+
 ## 1.201 – 2026-12-28
 
 - **Hyphen.** The hyphen is centred in its width and has more white around it in the Roman, the Sans, Mono Prop and the Math. It sat to the left, almost touching the letter before it, as in *YouTube-Link*. In the italics, Unsl and Caps it is only centred. In the Math, the hyphens of superscripts and subscripts change in the same way. *T*, *V*, *W* and *Y* keep the white they had beside it. Lines with hyphens may break differently.
