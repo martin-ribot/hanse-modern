@@ -1,6 +1,6 @@
 # Changes from MLModern
 
-Hanse Modern 1.200 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
+Hanse Modern 1.201 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
 
 ## Whole family
 
@@ -11,6 +11,8 @@ Hanse Modern 1.200 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Ŧ ŧ added to Roman, Mono and Math; Ŧ redrawn in the Sans.
 - Bar of ø shortened (not in the caps fonts).
 - Macron made as wide as the dieresis in Roman, Mono and Math, and shortened in the Sans; letters with stacked accents added.
+- Hyphen centred in its width, with more white around it in the Roman, Sans, Mono Prop and Math; only centred in Italic, Bold Italic, Unsl and Caps (not in the fixed-width Mono).
+- En dash and em dash given white on both sides, at least 15 in the Roman, Mono Prop and Math and 10 in the Sans; two equal dashes in a row joined by kerning (not in the fixed-width Mono).
 - Outlines cleaned: overlaps merged, degenerate contours and pinholes removed.
 
 ## Text fonts (Roman, Sans, Mono)

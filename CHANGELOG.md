@@ -2,6 +2,11 @@
 
 Changes in each version of Hanse Modern, newest first. Lengths are in thousandths of an em. For the full list of differences from MLModern, see [CHANGES.md](CHANGES.md).
 
+## 1.201 – 2026-12-28
+
+- **Hyphen.** The hyphen is centred in its width and has more white around it in the Roman, the Sans, Mono Prop and the Math. It sat to the left, almost touching the letter before it, as in *YouTube-Link*. In the italics, Unsl and Caps it is only centred. In the Math, the hyphens of superscripts and subscripts change in the same way. *T*, *V*, *W* and *Y* keep the white they had beside it. Lines with hyphens may break differently.
+- **Dashes.** The en dash and the em dash (– —) have white on both sides, at least 15 in the Roman, Mono Prop and the Math and 10 in the Sans. They almost touched the letters, as in *Madrid–Paris*. Two equal dashes in a row still make one line, now by kerning, and also do so in the italics, Unsl, Caps and the small sizes, where they were apart. Lines with dashes may break differently.
+
 ## 1.200 – 2026-12-27
 
 - **ß in small capitals.** *ß* is now a small capital *ẞ* instead of SS, in all the fonts with small capitals. In the Sans and Roman, a capital *ẞ* turned into a small capital (`c2sc`) also takes this form. German text in small capitals may break into lines differently.
