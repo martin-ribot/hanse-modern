@@ -2,6 +2,10 @@
 
 Changes in each version of Hanse Modern, newest first. Lengths are in thousandths of an em. For the full list of differences from MLModern, see [CHANGES.md](CHANGES.md).
 
+## 1.204 – 2027-01-01
+
+- **Middle dot and Catalan *l·l*.** The middle dot (·) had the width of a math sign, 777 in Roman 10, and words such as *fal·lera* fell apart. It is now as wide as the period in the Roman, the Sans and Mono Prop. Between two *l* or two *L*, also in small capitals, it is closer still, with no feature to turn on. Dunh, whose dot was already narrow, only gets the closer *l·l*. Lines with middle dots, as in *N·m* or *Hamburg · Lübeck*, may break differently.
+
 ## 1.203 – 2026-12-29
 
 - **Hyphen beside stems.** The hyphen is now closer to the letters with a stem, on both sides, in the Roman, the Sans and Mono Prop. In the italics this changes fewer letters. Lines with hyphens may break differently.

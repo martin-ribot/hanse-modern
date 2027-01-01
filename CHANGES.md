@@ -1,6 +1,6 @@
 # Changes from MLModern
 
-Hanse Modern 1.203 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
+Hanse Modern 1.204 is an OpenType conversion of the Type 1 fonts of MLModern 1.2 (Math: Latin Modern Math 1.959 with MLModern outlines), modified as listed here. Lengths are in thousandths of an em. "Roman" covers all 34 Roman fonts unless noted; accented letters and matching Greek capitals follow their base letters. Everything taken from New Computer Modern is as it appears in version 7.1.1, released under the GUST Font License.
 
 ## Whole family
 
@@ -23,6 +23,7 @@ Hanse Modern 1.203 is an OpenType conversion of the Type 1 fonts of MLModern 1.2
 - Proportional and old-style figures set closer (not in the fixed-width Mono).
 - Kerning extended to accented letters outside the T1 encoding, and added between letters and punctuation (not in the fixed-width Mono).
 - Hyphen, en dash and em dash set closer to letters with a stem and to A, and the dashes also to T, V, W and Y (not in the fixed-width Mono).
+- Middle dot (·) made as wide as the period (Dunh had it already), and set closer between two l or two L, as in Catalan l·l, also in small capitals (not in the fixed-width Mono).
 - Capitals opened before an accented i or j where the accent touched them or nearly did (not in the Mono).
 
 ## Roman
